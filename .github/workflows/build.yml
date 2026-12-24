@@ -19,10 +19,8 @@ jobs:
 
       - name: Extract Android project ZIP
         run: |
-          mkdir -p project
-mkdir -p project
-unzip "GoluMartAndroid_Source (1).zip" -d project
-ls -la project
+      mkdir -p project
+unzip "GoluMartAndroid_Source (1).zip" -d project2
 find project -name gradlew2
 
       - name: Build APK
