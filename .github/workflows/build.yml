@@ -17,15 +17,20 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Extract Android project ZIP
+      - name: Extract ZIP
         run: |
-      mkdir -p project
-unzip "GoluMartAndroid_Source (1).zip" -d project2
-find project -name gradlew2
+          mkdir project
+          unzip "GoluMartAndroid_Source (1).zip" -d project
+          find project -name gradlew
 
       - name: Build APK
         run: |
-          cd project/GoluMartAndroid_Unzipped
+          GRADLEW=$(find project -name gradlew | head -n 1)
+          if [ -z "$GRADLEW" ]; then
+            echo "gradlew file not found"
+            exit 1
+          fi
+          cd "$(dirname "$GRADLEW")"
           chmod +x gradlew
           ./gradlew assembleDebug
 
@@ -33,4 +38,4 @@ find project -name gradlew2
         uses: actions/upload-artifact@v4
         with:
           name: Golu-Mart-APK
-          path: project/GoluMartAndroid_Unzipped/app/build/outputs/apk/debug/*.apk
+          path: project/**/app/build/outputs/apk/debug/*.apk
