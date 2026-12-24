@@ -9,17 +9,21 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up Java
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
 
       - name: Extract Android project ZIP
         run: |
-          unzip "GoluMartAndroid_Source (1).zip" -d project
+          mkdir -p project
+mkdir -p project
+unzip "GoluMartAndroid_Source (1).zip" -d project
+ls -la project
+find project -name gradlew2
 
       - name: Build APK
         run: |
